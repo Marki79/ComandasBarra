@@ -1,0 +1,49 @@
+﻿<UserControl x:Class="ComponentesGC.CampoBusqueda"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Raiz" Height="40">
+
+    <Border Background="White" BorderBrush="#D5DAE3" BorderThickness="1" CornerRadius="20" Padding="14,0,8,0">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Caja de texto enlazada a Texto. PropertyChanged: se actualiza con cada tecla -->
+            <TextBox x:Name="Caja" BorderThickness="0" Background="Transparent"
+                     VerticalContentAlignment="Center"
+                     Text="{Binding Texto, ElementName=Raiz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     KeyDown="Caja_KeyDown"/>
+
+            <!-- Texto de ayuda: solo se ve si la caja está vacía -->
+            <TextBlock Text="{Binding Marcador, ElementName=Raiz}" Foreground="Gray"
+                       VerticalAlignment="Center" Margin="5,0,0,0" IsHitTestVisible="False">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Text, ElementName=Caja}" Value="">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!-- Botón X: se oculta si la caja está vacía -->
+            <Button Grid.Column="1" Content="✕" Width="28" Height="28" Background="Transparent"
+                    BorderThickness="0" Foreground="Gray" Click="Limpiar_Click" ToolTip="Borrar búsqueda">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Text, ElementName=Caja}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>

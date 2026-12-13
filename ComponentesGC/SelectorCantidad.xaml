@@ -1,0 +1,49 @@
+﻿<UserControl x:Class="ComponentesGC.SelectorCantidad"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Raiz">
+
+    <UserControl.Resources>
+        <!-- Estilo de los botones redondos -->
+        <Style x:Key="BotonRedondo" TargetType="Button">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Fondo" Background="#EEF1F6" CornerRadius="17">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Ratón encima: fondo más oscuro -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fondo" Property="Background" Value="#DDE3EE"/>
+                            </Trigger>
+                            <!-- Botón desactivado: se ve más claro -->
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Fondo" Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel Orientation="Horizontal">
+        <!-- Botón menos -->
+        <Button x:Name="BotonMenos" Style="{StaticResource BotonRedondo}"
+                Content="−" ToolTip="Quitar" Click="Click_Menos"/>
+
+        <!-- Número: está enlazado a la propiedad Valor -->
+        <TextBlock Text="{Binding Valor, ElementName=Raiz}"
+                   MinWidth="28" TextAlignment="Center" VerticalAlignment="Center"
+                   FontSize="16" FontWeight="SemiBold"/>
+
+        <!-- Botón más -->
+        <Button x:Name="BotonMas" Style="{StaticResource BotonRedondo}"
+                Content="+" ToolTip="Añadir" Click="Click_Mas"/>
+    </StackPanel>
+</UserControl>
